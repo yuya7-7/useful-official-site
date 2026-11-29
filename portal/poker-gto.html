@@ -683,13 +683,13 @@
 
       <!-- Action Scenario -->
       <div class="sec-label">
-        <span>プリフロップ局面（Scenario）</span>
+        <span>プリフロップの状況（前の人がどうしたか）</span>
       </div>
       <div class="seg-grid cols-2" id="scenario-btns">
-        <button type="button" class="seg-btn active" data-sc="rfi" onclick="setScenario('rfi')">① オープン (RFI)</button>
-        <button type="button" class="seg-btn" data-sc="vs_rfi" onclick="setScenario('vs_rfi')">② オープンに直面 (vs RFI)</button>
-        <button type="button" class="seg-btn" data-sc="vs_3bet" onclick="setScenario('vs_3bet')">③ 3Betに直面 (vs 3Bet)</button>
-        <button type="button" class="seg-btn" data-sc="vs_allin" onclick="setScenario('vs_allin')">④ オールインに直面</button>
+        <button type="button" class="seg-btn active" data-sc="rfi" onclick="setScenario('rfi')">① まだ誰もレイズなし<br><span style="font-size:0.68rem; font-weight:600; opacity:0.85;">（自分から仕掛ける）</span></button>
+        <button type="button" class="seg-btn" data-sc="vs_rfi" onclick="setScenario('vs_rfi')">② 相手がレイズしてきた<br><span style="font-size:0.68rem; font-weight:600; opacity:0.85;">（受ける or やり返す）</span></button>
+        <button type="button" class="seg-btn" data-sc="vs_3bet" onclick="setScenario('vs_3bet')">③ 自分のレイズに反撃された<br><span style="font-size:0.68rem; font-weight:600; opacity:0.85;">（対3Bet上乗せ）</span></button>
+        <button type="button" class="seg-btn" data-sc="vs_allin" onclick="setScenario('vs_allin')">④ 相手がオールイン<br><span style="font-size:0.68rem; font-weight:600; opacity:0.85;">（全額勝負を受けるか）</span></button>
       </div>
 
       <!-- Hero Position -->
