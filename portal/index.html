@@ -1061,6 +1061,17 @@
                 </div>
                 <span class="folder-arrow">→</span>
               </button>
+
+              <a href="gundan-absorption.html" target="_blank" class="folder-row" style="border-color:rgba(245,158,11,0.55); text-decoration:none; color:inherit;">
+                <div class="folder-left">
+                  <span class="folder-emoji">🔒</span>
+                  <div>
+                    <span style="color:var(--amber);">★確認｜軍団吸収の条件と運営構図</span>
+                    <span class="folder-sub">軍団2人の参加条件・規模拡大ロジック・別軍団3:7構図（要パスコード）</span>
+                  </div>
+                </div>
+                <span class="folder-arrow">↗</span>
+              </a>
             </div>
           </div>
 
@@ -1352,7 +1363,6 @@
             setPresenUnlocked(true);
             closePresenLockModal();
             openFolderDirect('folder-presen');
-            window.open('gundan-proposal.html', '_blank');
           }
         });
       }
@@ -1386,7 +1396,6 @@
           return;
         }
         openFolderDirect('folder-presen');
-        window.open('gundan-proposal.html', '_blank');
         return;
       }
       openFolderDirect(viewId);
@@ -1407,7 +1416,6 @@
         setPresenUnlocked(true);
         closePresenLockModal();
         openFolderDirect('folder-presen');
-        window.open('gundan-proposal.html', '_blank');
       } else {
         document.getElementById('presen-lock-error').textContent = 'プレゼン資料のパスコードが違います';
         input.value = '';
