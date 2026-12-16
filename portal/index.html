@@ -731,7 +731,8 @@
     .price-sheet th:first-child { text-align: left; width: 42%; }
     .price-sheet thead { background: #004fb0; color: #fff; }
     .price-sheet tbody th { font-weight: 500; }
-    .price-sheet tbody td:last-child { background: #eff8ff; }
+    .price-sheet tbody td:last-child:not([colspan]) { background: #eff8ff; }
+    .price-sheet .survey-example { display: block; font-size: 0.875rem; color: #46566b; }
     .price-sheet .unit-fees td { font-weight: 800; color: #004fb0; font-size: 1.375rem; }
     @media screen and (max-width: 560px) {
       .price-sheet { padding: 10px 12px 24px; }
@@ -1311,6 +1312,10 @@
         <tbody>
           <tr class="unit-fees"><th scope="row">料金（税別）</th><td>50,000円</td><td>100,000円</td></tr>
           <tr><th scope="row">対象</th><td>1店舗・1機種</td><td>1店舗・1機種</td></tr>
+          <tr>
+            <th scope="row">調査規模の目安</th>
+            <td colspan="2"><strong>延べ約150台分</strong> <span class="survey-example">例：20台×7日間＝140台分</span></td>
+          </tr>
           <tr><th scope="row">データ収集・集計</th><td>○</td><td>○</td></tr>
           <tr><th scope="row">グラフ作成</th><td>○</td><td>○</td></tr>
           <tr><th scope="row">傾向の調査・考察</th><td>○</td><td>○</td></tr>
