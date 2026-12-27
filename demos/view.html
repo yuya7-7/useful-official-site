@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>制作サンプル一覧（業種別デモカタログ）｜Useful Studio 57</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f9fc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0f2942;
+      --blue: #2563eb;
+      --radius: 16px;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans JP", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+    .top-bar {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+    }
+    .top-bar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--accent); }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; object-fit: cover; }
+    .back-link { font-size: 0.86rem; color: var(--muted); font-weight: 500; }
+    .back-link:hover { color: var(--blue); }
+
+    .hero {
+      padding: 52px 0 36px;
+      text-align: center;
+    }
+    .pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #e0ecff;
+      color: var(--blue);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .hero h1 { margin: 0 0 12px; font-size: clamp(1.6rem, 3.2vw, 2.2rem); color: var(--accent); }
+    .hero p { margin: 0 auto; max-width: 700px; color: var(--muted); font-size: 0.95rem; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      padding: 12px 0 64px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s;
+    }
+    .card:hover { transform: translateY(-4px); }
+    .thumb { aspect-ratio: 16 / 10; background: #e2e8f0; overflow: hidden; }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .card-body { padding: 22px; display: flex; flex-direction: column; flex: 1; }
+    .type-badge {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: var(--accent);
+      font-size: 0.74rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .card h2 { margin: 0 0 8px; font-size: 1.12rem; color: var(--accent); }
+    .card p { margin: 0 0 16px; font-size: 0.88rem; color: var(--muted); flex: 1; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+    .tags span {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+      transition: opacity 0.15s;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn--pc { background: var(--accent); color: #fff; }
+    .btn--sp { background: #eff6ff; color: var(--blue); border: 1px solid #bfdbfe; }
+
+    .cta-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 24px;
+      text-align: center;
+      margin-bottom: 56px;
+      box-shadow: var(--shadow);
+    }
+    .cta-box h2 { margin: 0 0 10px; font-size: 1.25rem; color: var(--accent); }
+    .cta-box p { margin: 0 0 20px; font-size: 0.92rem; color: var(--muted); }
+    .cta-btn {
+      display: inline-block;
+      padding: 13px 28px;
+      border-radius: 999px;
+      background: var(--blue);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.93rem;
+    }
+    footer {
+      text-align: center;
+      padding: 24px 0 36px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Live Preview Modal */
+    .preview-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(4px);
+      padding: 16px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .preview-modal.is-open { display: flex; }
+    .preview-toolbar {
+      width: 100%;
+      max-width: 1200px;
+      background: #0f172a;
+      color: #fff;
+      border-radius: 12px;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .preview-title { font-weight: 700; font-size: 0.92rem; }
+    .mode-switch { display: flex; gap: 8px; align-items: center; }
+    .mode-btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .mode-btn.is-active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+    .preview-open-new {
+      font-size: 0.8rem;
+      color: #93c5fd;
+      text-decoration: underline;
+      margin-left: 6px;
+    }
+    .preview-close {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .preview-stage {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .device-frame {
+      background: #fff;
+      overflow: hidden;
+      transition: width 0.22s ease, height 0.22s ease, border-radius 0.22s ease;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .device-frame.is-mobile {
+      width: min(375px, calc(100vw - 32px));
+      height: min(760px, calc(100vh - 110px));
+      border-radius: 28px;
+      border: 10px solid #1e293b;
+    }
+    .device-frame.is-pc {
+      width: min(1200px, calc(100vw - 32px));
+      height: calc(100vh - 110px);
+      border-radius: 12px;
+      border: 2px solid #334155;
+    }
+    .device-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #fff;
+    }
+
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .card-actions { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="brand">
+        <img src="../assets/useful_icon.jpg" alt="Useful Studio 57">
+        <span>Useful Studio 57（閲覧専用ポートフォリオ）</span>
+      </div>
+      <span class="back-link">閲覧専用サンプル集</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="pill">DESIGN SAMPLE CATALOG</span>
+      <h1>業種別 制作サンプル一覧</h1>
+      <p>「どんな雰囲気のサイトにしたいか」をイメージしやすいよう、需要の高い6つのデザイン方向性をご用意しました。各カードから <strong>PC表示・スマホ表示（375px）</strong> を切り替えて操作感までご確認いただけます。</p>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <div class="thumb">
+          <img src="cocoro-seitai/assets/images/hero.jpg" alt="和モダン・ナチュラル型サンプル">
+        </div>
+        <div class="card-body">
+          <span class="type-badge">型1：和モダン・ナチュラル</span>
+          <h2>ユーズフル整体院（整体・サロン向け）</h2>
+          <p>清潔感と安心感を重視した構成。スマホ画面下部のLINE予約・電話固定バー、料金表、FAQ、WordPressお知らせ更新に対応。</p>
+          <div class="tags">
+            <span>整体・サロン・教室</span>
+            <span>LINE予約導線</span>
+            <span>WordPress対応可</span>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="btn btn--pc" data-preview="cocoro-seitai/" data-mode="pc" data-title="型1：ユーズフル整体院">💻 PC表示</button>
+            <button type="button" class="btn btn--sp" data-preview="cocoro-seitai/" data-mode="mobile" data-title="型1：ユーズフル整体院">📱 スマホ表示</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">
+          <img src="aoba-corp/assets/images/hero.jpg" alt="誠実・クリーン法人型サンプル">
+        </div>
+        <div class="card-body">
+          <span class="type-badge">型2：誠実・クリーン（BtoB法人）</span>
+          <h2>株式会社ユーズフル・ビジネスサポート</h2>
+          <p>信頼感と分かりやすさを重視した法人コーポレート型。画面右下に「24時間対応AIチャットボット」の体験デモを搭載しています。</p>
+          <div class="tags">
+            <span>中小企業・士業・工務店</span>
+            <span>AIチャットボット体験付</span>
+            <span>高速静的構成</span>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="btn btn--pc" data-preview="aoba-corp/" data-mode="pc" data-title="型2：株式会社ユーズフル・ビジネスサポート">💻 PC表示</button>
+            <button type="button" class="btn btn--sp" data-preview="aoba-corp/" data-mode="mobile" data-title="型2：株式会社ユーズフル・ビジネスサポート">📱 スマホ表示</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">
+          <img src="kissa-akari/assets/images/hero.jpg" alt="温かみ・写真映え店舗型サンプル">
+        </div>
+        <div class="card-body">
+          <span class="type-badge">型3：温かみ・写真映え（飲食・店舗）</span>
+          <h2>喫茶 ユーズフル（自家焙煎カフェ向け）</h2>
+          <p>写真と雰囲気で魅せる飲食店・地域店舗向けデザイン。見やすいメニュー表・店舗アクセス・スマホ下部ナビを備えています。</p>
+          <div class="tags">
+            <span>飲食店・カフェ・店舗</span>
+            <span>メニュー表最適化</span>
+            <span>スマホ重視設計</span>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="btn btn--pc" data-preview="kissa-akari/" data-mode="pc" data-title="型3：喫茶 ユーズフル">💻 PC表示</button>
+            <button type="button" class="btn btn--sp" data-preview="kissa-akari/" data-mode="mobile" data-title="型3：喫茶 ユーズフル">📱 スマホ表示</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">
+          <img src="useful-gym-lp/assets/images/hero.jpg" alt="成約特化・縦長セールスLPサンプル">
+        </div>
+        <div class="card-body">
+          <span class="type-badge">型4：成約特化・縦長セールスLP</span>
+          <h2>USEFUL PERSONAL GYM（ジム・講座向け）</h2>
+          <p>無料体験や問い合わせ獲得に特化した王道セールスLP型。他社比較表・利用者の声・料金プラン・FAQ・スマホ追従予約ボタンを搭載。</p>
+          <div class="tags">
+            <span>パーソナルジム・スクール</span>
+            <span>他社比較表・成約導線</span>
+            <span>1枚完結LP</span>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="btn btn--pc" data-preview="useful-gym-lp/" data-mode="pc" data-title="型4：USEFUL PERSONAL GYM">💻 PC表示</button>
+            <button type="button" class="btn btn--sp" data-preview="useful-gym-lp/" data-mode="mobile" data-title="型4：USEFUL PERSONAL GYM">📱 スマホ表示</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">
+          <img src="useful-home-service/assets/images/hero.jpg" alt="地元実業・施工事例HPサンプル">
+        </div>
+        <div class="card-body">
+          <span class="type-badge">型5：地元実業・施工事例HP</span>
+          <h2>ユーズフル・ホームサービス（リフォーム・清掃）</h2>
+          <p>工務店・リフォーム・塗装・清掃など現場系実業向けの信頼重視型。施工事例（費用・工期目安）・料金表・無料見積りフォームを搭載。</p>
+          <div class="tags">
+            <span>工務店・リフォーム・清掃</span>
+            <span>施工事例・料金目安</span>
+            <span>WordPress更新好相性</span>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="btn btn--pc" data-preview="useful-home-service/" data-mode="pc" data-title="型5：ユーズフル・ホームサービス">💻 PC表示</button>
+            <button type="button" class="btn btn--sp" data-preview="useful-home-service/" data-mode="mobile" data-title="型5：ユーズフル・ホームサービス">📱 スマホ表示</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">
+          <img src="useful-sns-lp/assets/images/hero.jpg" alt="Instagram・LINE特化スマホ専用LPサンプル">
+        </div>
+        <div class="card-body">
+          <span class="type-badge">型6：Instagram・LINE特化スマホLP</span>
+          <h2>USEFUL BEAUTY SALON（SNS集客向け）</h2>
+          <p>Instagram広告・プロフィールリンク・公式LINEからのスマホ流入に特化した縦型LP（幅430px設計）。初回クーポン訴求・LINE3ステップ予約・下部追従ボタン搭載。</p>
+          <div class="tags">
+            <span>Instagram・LINE・TikTok</span>
+            <span>スマホ専用縦型設計</span>
+            <span>美容・サロン・講座</span>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="btn btn--pc" data-preview="useful-sns-lp/" data-mode="pc" data-title="型6：USEFUL BEAUTY SALON（スマホ特化LP）">💻 PC表示</button>
+            <button type="button" class="btn btn--sp" data-preview="useful-sns-lp/" data-mode="mobile" data-title="型6：USEFUL BEAUTY SALON（スマホ特化LP）">📱 スマホ表示</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="cta-box">
+      <h2>「この型をベースに作りたい」とお伝えいただくだけでOKです</h2>
+      <p>お見積り・ご相談は、ご利用のクラウドソーシングサービス内のメッセージ機能よりお気軽にお問い合わせください。<br>（※掲載サイトはすべて制作サンプル用の架空サイトです）</p>
+    </section>
+  </main>
+
+  <footer>&copy; 2026 Useful Studio 57</footer>
+
+  <!-- PC / Mobile Live Preview Modal -->
+  <div id="preview-modal" class="preview-modal" role="dialog" aria-modal="true" aria-label="制作サンプルプレビュー">
+    <div class="preview-toolbar">
+      <div class="preview-title" id="preview-title">サンプルプレビュー</div>
+      <div class="mode-switch">
+        <button type="button" class="mode-btn" id="btn-mode-pc">💻 PC表示</button>
+        <button type="button" class="mode-btn" id="btn-mode-mobile">📱 スマホ (375px)</button>
+        <a id="preview-new-tab" class="preview-open-new" href="#" target="_blank" rel="noopener">別タブで開く ↗</a>
+        <button type="button" class="preview-close" id="preview-close">閉じる ×</button>
+      </div>
+    </div>
+    <div class="preview-stage">
+      <div id="device-frame" class="device-frame is-mobile">
+        <iframe id="preview-iframe" title="制作サンプルプレビュー画面"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const modal = document.getElementById("preview-modal");
+      const frame = document.getElementById("device-frame");
+      const iframe = document.getElementById("preview-iframe");
+      const titleEl = document.getElementById("preview-title");
+      const newTab = document.getElementById("preview-new-tab");
+      const btnPc = document.getElementById("btn-mode-pc");
+      const btnMobile = document.getElementById("btn-mode-mobile");
+      const btnClose = document.getElementById("preview-close");
+
+      function setMode(mode) {
+        if (mode === "mobile") {
+          frame.classList.remove("is-pc");
+          frame.classList.add("is-mobile");
+          btnMobile.classList.add("is-active");
+          btnPc.classList.remove("is-active");
+        } else {
+          frame.classList.remove("is-mobile");
+          frame.classList.add("is-pc");
+          btnPc.classList.add("is-active");
+          btnMobile.classList.remove("is-active");
+        }
+      }
+
+      function closeModal() {
+        modal.classList.remove("is-open");
+        iframe.src = "about:blank";
+        document.body.style.overflow = "";
+      }
+
+      document.querySelectorAll("[data-preview]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const url = btn.getAttribute("data-preview");
+          const mode = btn.getAttribute("data-mode") || "mobile";
+          const title = btn.getAttribute("data-title") || "サンプルプレビュー";
+          titleEl.textContent = title;
+          newTab.href = url;
+          iframe.src = url;
+          setMode(mode);
+          modal.classList.add("is-open");
+          document.body.style.overflow = "hidden";
+        });
+      });
+
+      btnPc.addEventListener("click", () => setMode("pc"));
+      btnMobile.addEventListener("click", () => setMode("mobile"));
+      btnClose.addEventListener("click", closeModal);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal.classList.contains("is-open")) closeModal();
+      });
+    });
+  </script>
+</body>
+</html>
