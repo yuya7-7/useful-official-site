@@ -49,7 +49,7 @@
     .back-link:hover { color: var(--blue); }
 
     .hero {
-      padding: 56px 0 40px;
+      padding: 52px 0 36px;
       text-align: center;
     }
     .pill {
@@ -63,7 +63,7 @@
       margin-bottom: 12px;
     }
     .hero h1 { margin: 0 0 12px; font-size: clamp(1.6rem, 3.2vw, 2.2rem); color: var(--accent); }
-    .hero p { margin: 0 auto; max-width: 680px; color: var(--muted); font-size: 0.95rem; }
+    .hero p { margin: 0 auto; max-width: 700px; color: var(--muted); font-size: 0.95rem; }
 
     .grid {
       display: grid;
@@ -107,17 +107,29 @@
       border: 1px solid var(--border);
       color: var(--muted);
     }
-    .btn {
-      display: block;
-      text-align: center;
-      padding: 12px 16px;
-      border-radius: 10px;
-      background: var(--accent);
-      color: #fff;
-      font-weight: 700;
-      font-size: 0.9rem;
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
     }
-    .btn:hover { opacity: 0.92; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+      transition: opacity 0.15s;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn--pc { background: var(--accent); color: #fff; }
+    .btn--sp { background: #eff6ff; color: var(--blue); border: 1px solid #bfdbfe; }
 
     .cta-box {
       background: #fff;
@@ -145,8 +157,108 @@
       font-size: 0.8rem;
       color: var(--muted);
     }
+
+    /* Live Preview Modal */
+    .preview-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(4px);
+      padding: 16px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .preview-modal.is-open { display: flex; }
+    .preview-toolbar {
+      width: 100%;
+      max-width: 1200px;
+      background: #0f172a;
+      color: #fff;
+      border-radius: 12px;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .preview-title { font-weight: 700; font-size: 0.92rem; }
+    .mode-switch { display: flex; gap: 8px; align-items: center; }
+    .mode-btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .mode-btn.is-active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+    .preview-open-new {
+      font-size: 0.8rem;
+      color: #93c5fd;
+      text-decoration: underline;
+      margin-left: 6px;
+    }
+    .preview-close {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .preview-stage {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .device-frame {
+      background: #fff;
+      overflow: hidden;
+      transition: width 0.22s ease, height 0.22s ease, border-radius 0.22s ease;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .device-frame.is-mobile {
+      width: min(375px, calc(100vw - 32px));
+      height: min(760px, calc(100vh - 110px));
+      border-radius: 28px;
+      border: 10px solid #1e293b;
+    }
+    .device-frame.is-pc {
+      width: min(1200px, calc(100vw - 32px));
+      height: calc(100vh - 110px);
+      border-radius: 12px;
+      border: 2px solid #334155;
+    }
+    .device-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #fff;
+    }
+
     @media (max-width: 900px) {
       .grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .card-actions { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -165,7 +277,7 @@
     <section class="hero">
       <span class="pill">DESIGN SAMPLE CATALOG</span>
       <h1>業種別 制作サンプル一覧</h1>
-      <p>「どんな雰囲気のサイトにしたいか」をイメージしやすいよう、需要の高い5つのデザイン方向性をご用意しました。お好みの型をベースに、色・写真・文章・WordPress機能やAIボットまで自由にカスタマイズ可能です。</p>
+      <p>「どんな雰囲気のサイトにしたいか」をイメージしやすいよう、需要の高い5つのデザイン方向性をご用意しました。各カードから <strong>PC表示・スマホ表示（375px）</strong> を切り替えて操作感までご確認いただけます。</p>
     </section>
 
     <section class="grid">
@@ -182,7 +294,10 @@
             <span>LINE予約導線</span>
             <span>WordPress対応可</span>
           </div>
-          <a href="cocoro-seitai/" class="btn" target="_blank" rel="noopener">デモサイトを見る</a>
+          <div class="card-actions">
+            <button type="button" class="btn btn--pc" data-preview="cocoro-seitai/" data-mode="pc" data-title="型1：ユーズフル整体院">💻 PC表示</button>
+            <button type="button" class="btn btn--sp" data-preview="cocoro-seitai/" data-mode="mobile" data-title="型1：ユーズフル整体院">📱 スマホ表示</button>
+          </div>
         </div>
       </article>
 
@@ -199,7 +314,10 @@
             <span>AIチャットボット体験付</span>
             <span>高速静的構成</span>
           </div>
-          <a href="aoba-corp/" class="btn" target="_blank" rel="noopener">デモサイトを見る</a>
+          <div class="card-actions">
+            <button type="button" class="btn btn--pc" data-preview="aoba-corp/" data-mode="pc" data-title="型2：株式会社ユーズフル・ビジネスサポート">💻 PC表示</button>
+            <button type="button" class="btn btn--sp" data-preview="aoba-corp/" data-mode="mobile" data-title="型2：株式会社ユーズフル・ビジネスサポート">📱 スマホ表示</button>
+          </div>
         </div>
       </article>
 
@@ -212,11 +330,14 @@
           <h2>喫茶 ユーズフル（自家焙煎カフェ向け）</h2>
           <p>写真と雰囲気で魅せる飲食店・地域店舗向けデザイン。見やすいメニュー表・店舗アクセス・スマホ下部ナビを備えています。</p>
           <div class="tags">
-            <span>飲食店・カフェ・ジム</span>
+            <span>飲食店・カフェ・店舗</span>
             <span>メニュー表最適化</span>
             <span>スマホ重視設計</span>
           </div>
-          <a href="kissa-akari/" class="btn" target="_blank" rel="noopener">デモサイトを見る</a>
+          <div class="card-actions">
+            <button type="button" class="btn btn--pc" data-preview="kissa-akari/" data-mode="pc" data-title="型3：喫茶 ユーズフル">💻 PC表示</button>
+            <button type="button" class="btn btn--sp" data-preview="kissa-akari/" data-mode="mobile" data-title="型3：喫茶 ユーズフル">📱 スマホ表示</button>
+          </div>
         </div>
       </article>
 
@@ -233,7 +354,10 @@
             <span>他社比較表・成約導線</span>
             <span>1枚完結LP</span>
           </div>
-          <a href="useful-gym-lp/" class="btn" target="_blank" rel="noopener">デモサイトを見る</a>
+          <div class="card-actions">
+            <button type="button" class="btn btn--pc" data-preview="useful-gym-lp/" data-mode="pc" data-title="型4：USEFUL PERSONAL GYM">💻 PC表示</button>
+            <button type="button" class="btn btn--sp" data-preview="useful-gym-lp/" data-mode="mobile" data-title="型4：USEFUL PERSONAL GYM">📱 スマホ表示</button>
+          </div>
         </div>
       </article>
 
@@ -250,7 +374,10 @@
             <span>施工事例・料金目安</span>
             <span>WordPress更新好相性</span>
           </div>
-          <a href="useful-home-service/" class="btn" target="_blank" rel="noopener">デモサイトを見る</a>
+          <div class="card-actions">
+            <button type="button" class="btn btn--pc" data-preview="useful-home-service/" data-mode="pc" data-title="型5：ユーズフル・ホームサービス">💻 PC表示</button>
+            <button type="button" class="btn btn--sp" data-preview="useful-home-service/" data-mode="mobile" data-title="型5：ユーズフル・ホームサービス">📱 スマホ表示</button>
+          </div>
         </div>
       </article>
     </section>
@@ -263,5 +390,80 @@
   </main>
 
   <footer>&copy; 2026 Useful Studio 57</footer>
+
+  <!-- PC / Mobile Live Preview Modal -->
+  <div id="preview-modal" class="preview-modal" role="dialog" aria-modal="true" aria-label="制作サンプルプレビュー">
+    <div class="preview-toolbar">
+      <div class="preview-title" id="preview-title">サンプルプレビュー</div>
+      <div class="mode-switch">
+        <button type="button" class="mode-btn" id="btn-mode-pc">💻 PC表示</button>
+        <button type="button" class="mode-btn" id="btn-mode-mobile">📱 スマホ (375px)</button>
+        <a id="preview-new-tab" class="preview-open-new" href="#" target="_blank" rel="noopener">別タブで開く ↗</a>
+        <button type="button" class="preview-close" id="preview-close">閉じる ×</button>
+      </div>
+    </div>
+    <div class="preview-stage">
+      <div id="device-frame" class="device-frame is-mobile">
+        <iframe id="preview-iframe" title="制作サンプルプレビュー画面"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const modal = document.getElementById("preview-modal");
+      const frame = document.getElementById("device-frame");
+      const iframe = document.getElementById("preview-iframe");
+      const titleEl = document.getElementById("preview-title");
+      const newTab = document.getElementById("preview-new-tab");
+      const btnPc = document.getElementById("btn-mode-pc");
+      const btnMobile = document.getElementById("btn-mode-mobile");
+      const btnClose = document.getElementById("preview-close");
+
+      function setMode(mode) {
+        if (mode === "mobile") {
+          frame.classList.remove("is-pc");
+          frame.classList.add("is-mobile");
+          btnMobile.classList.add("is-active");
+          btnPc.classList.remove("is-active");
+        } else {
+          frame.classList.remove("is-mobile");
+          frame.classList.add("is-pc");
+          btnPc.classList.add("is-active");
+          btnMobile.classList.remove("is-active");
+        }
+      }
+
+      function closeModal() {
+        modal.classList.remove("is-open");
+        iframe.src = "about:blank";
+        document.body.style.overflow = "";
+      }
+
+      document.querySelectorAll("[data-preview]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const url = btn.getAttribute("data-preview");
+          const mode = btn.getAttribute("data-mode") || "mobile";
+          const title = btn.getAttribute("data-title") || "サンプルプレビュー";
+          titleEl.textContent = title;
+          newTab.href = url;
+          iframe.src = url;
+          setMode(mode);
+          modal.classList.add("is-open");
+          document.body.style.overflow = "hidden";
+        });
+      });
+
+      btnPc.addEventListener("click", () => setMode("pc"));
+      btnMobile.addEventListener("click", () => setMode("mobile"));
+      btnClose.addEventListener("click", closeModal);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal.classList.contains("is-open")) closeModal();
+      });
+    });
+  </script>
 </body>
 </html>
