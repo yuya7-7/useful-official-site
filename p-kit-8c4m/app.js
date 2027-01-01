@@ -3,11 +3,44 @@
   const PARTNER_NAME_KEY = "useful_pkit_partner_name_v1";
   const EXPECTED_HASH = "2d7f8635";
 
-  // 紹介パートナー専用プラン（Stripe決済URL・本名等の機密情報は一切含めない）
+  // 紹介パートナー専用プラン（初期費用のちょうど50%報酬・Stripe決済URLや本名は一切含めない）
   const PARTNER_PLANS = {
-    "10000": { initial: 10000, monthly: 5000, firstTotal: 15000, markup: 5000, rewardApprox: 4750 },
-    "15000": { initial: 15000, monthly: 5000, firstTotal: 20000, markup: 10000, rewardApprox: 9500 },
-    "20000": { initial: 20000, monthly: 5000, firstTotal: 25000, markup: 15000, rewardApprox: 14250 },
+    "5000": {
+      initial: 5000,
+      monthly: 5000,
+      firstTotal: 10000,
+      reward: 2500,
+      pricePhrase: "通常 初期20,000円 → 実績掲載＆一言レビュー協力モニター価格【初期費用 5,000円】",
+      shortPhrase: "初期5,000円（レビュー協力モニター割）＋月額5,000円",
+      reviewCondition: true,
+    },
+    "10000": {
+      initial: 10000,
+      monthly: 5000,
+      firstTotal: 15000,
+      reward: 5000,
+      pricePhrase: "通常 初期20,000円 → モニター半額枠【初期費用 10,000円】",
+      shortPhrase: "初期10,000円（モニター半額）＋月額5,000円",
+      reviewCondition: false,
+    },
+    "15000": {
+      initial: 15000,
+      monthly: 5000,
+      firstTotal: 20000,
+      reward: 7500,
+      pricePhrase: "通常 初期20,000円 → 特別枠【初期費用 15,000円】",
+      shortPhrase: "初期15,000円＋月額5,000円",
+      reviewCondition: false,
+    },
+    "20000": {
+      initial: 20000,
+      monthly: 5000,
+      firstTotal: 25000,
+      reward: 10000,
+      pricePhrase: "【初期費用 20,000円】",
+      shortPhrase: "初期20,000円＋月額5,000円",
+      reviewCondition: false,
+    },
   };
 
   const PRESETS = {
@@ -335,14 +368,16 @@
       showHeaderBand: els.optShowHeaderBand.checked,
       showAiBubble: els.optShowAiBubble.checked,
       lineGreenCta: els.optLineGreenCta.checked,
-      plan: PARTNER_PLANS[els.pricePlan.value] || PARTNER_PLANS["15000"],
+      plan: PARTNER_PLANS[els.pricePlan.value] || PARTNER_PLANS["10000"],
     };
   }
 
   function updateRewardBanner(plan) {
-    els.rewardAmount.textContent = `約 ${plan.rewardApprox.toLocaleString("ja-JP")}円 / 件`;
-    els.rewardDetail.textContent =
-      `初期${plan.initial.toLocaleString("ja-JP")}円 − 制作ベース5,000円 ＝ 上乗せ${plan.markup.toLocaleString("ja-JP")}円（決済手数料目安5%控除後）`;
+    els.rewardAmount.textContent = `${plan.reward.toLocaleString("ja-JP")}円 / 件`;
+    const note = plan.reviewCondition
+      ? `初期費用${plan.initial.toLocaleString("ja-JP")}円のちょうど50%（レビュー協力モニター割・決済手数料は制作側負担）`
+      : `初期費用${plan.initial.toLocaleString("ja-JP")}円のちょうど50%（決済手数料は制作側負担・端数なし）`;
+    els.rewardDetail.textContent = note;
   }
 
   const CANVAS_FONT =
@@ -806,7 +841,7 @@
     const s = getState();
     const initialStr = s.plan.initial.toLocaleString("ja-JP");
     const monthlyStr = s.plan.monthly.toLocaleString("ja-JP");
-    const rewardStr = s.plan.rewardApprox.toLocaleString("ja-JP");
+    const rewardStr = s.plan.reward.toLocaleString("ja-JP");
     const compliment =
       s.dmCompliment ||
       `${s.shopName}様のInstagram（お店情報）を拝見し、とても素敵な雰囲気だと感じご連絡いたしました。`;
@@ -818,7 +853,8 @@ ${compliment}
 もしよろしければスマホ用ホームページの参考になればと思い、勝手ながら${s.shopName}様向けの完成イメージを1枚作ってみました（添付画像）。
 
 現在、店舗・個人事業主様向けに
-【初期費用 ${initialStr}円 ＋ 月額 ${monthlyStr}円（サーバー・ドメイン管理＋月1回の軽微修正込み／最低6ヶ月）】
+${s.plan.pricePhrase}
+＋ 月額 ${monthlyStr}円（サーバー・ドメイン管理＋月1回の軽微修正込み／最低6ヶ月）
 で、公開まで丸投げできる制作プランをご案内しています。
 
 ・写真や文章の差し替えOK
@@ -834,7 +870,8 @@ ${compliment}
 ${compliment}
 
 現在、店舗様・個人事業主様向けに
-【初期費用 ${initialStr}円 ＋ 月額 ${monthlyStr}円（管理・月1回修正込み／最低6ヶ月）】で
+${s.plan.pricePhrase}
+＋ 月額 ${monthlyStr}円（管理・月1回修正込み／最低6ヶ月）で
 スマホ最適化＆LINE予約導線つきのホームページ制作をご案内しています。
 
 ${s.shopName}様向けの仮デザインイメージもすぐお見せできますので、もし少しでもご興味があればひとこと返信いただけますでしょうか？
@@ -846,18 +883,36 @@ ${s.shopName}様向けの仮デザインイメージもすぐお見せできま�
 こちらが実際にスマホ・PCで動かせる業種別の制作サンプル一覧です👇
 https://useful-studio57.com/demos/
 
-この中から近い雰囲気を選んでいただければ、${s.shopName}様向けに色・写真・文章をカスタマイズして制作・公開まで丸投げで対応できます（初期${initialStr}円＋月額${monthlyStr}円・最低6ヶ月）。
+この中から近い雰囲気を選んでいただければ、${s.shopName}様向けに色・写真・文章をカスタマイズして制作・公開まで丸投げで対応できます（${s.plan.shortPhrase}・最低6ヶ月）。
 
 「こんなことを載せたい」「もう少し詳しく聞きたい」などがあれば、制作担当へそのままおつなぎしますのでお気軽に教えてください！`;
     }
+
+    if (mode === "downsell_5000") {
+      return `ご検討いただきありがとうございます！
+もし初期費用の面で少し迷われていらっしゃるようでしたら、1つだけ特別枠をご案内できます。
+
+公開後に
+① 制作実績としての掲載許可
+② 簡単な一言レビューのご協力
+の2点にご協力いただける場合、モニター特別枠として
+通常 初期20,000円 → 初期費用【5,000円】（月額5,000円・最低6ヶ月はそのまま）
+までお値引きして制作・公開まで丸投げ対応が可能です！
+
+もしこの条件であれば進められそうでしょうか？お気軽にご返信ください！`;
+    }
+
+    const reviewMemo = s.plan.reviewCondition
+      ? "\n・適用条件：実績掲載＋一言レビュー協力（5,000円モニター割）合意済み"
+      : "";
 
     return `【紹介パートナー 引き継ぎ報告】
 ・紹介者名：${s.partnerName}
 ・見込み店舗/会社名：${s.shopName}
 ・業種プリセット：${s.preset.label}
 ・相手SNS/連絡先：${s.prospectContact}
-・提示した料金：初期 ${initialStr}円 ＋ 月額 ${monthlyStr}円（最低6ヶ月）
-・紹介報酬目安：約 ${rewardStr}円
+・提示した料金：初期 ${initialStr}円 ＋ 月額 ${monthlyStr}円（最低6ヶ月）${reviewMemo}
+・紹介報酬（初期の50%）：${rewardStr}円
 ・お客さんの反応/メモ：
 （例：興味あり、サンプルを見てみたい／LINE予約ボタンを付けたいとのこと）
 

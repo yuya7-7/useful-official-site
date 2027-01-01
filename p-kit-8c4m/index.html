@@ -431,10 +431,20 @@
       border-color: var(--green);
       color: #a7f3d0;
     }
-    .dm-tab[data-mode="handoff"].active {
-      background: rgba(245, 158, 11, 0.2);
-      border-color: var(--amber);
+    .dm-tab[data-mode="downsell_5000"].active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--accent);
+      color: #bae6fd;
+    }
+    .dm-tab[data-mode="handoff"] {
+      grid-column: 1 / -1;
+      border-color: rgba(245, 158, 11, 0.45);
       color: #fde68a;
+    }
+    .dm-tab[data-mode="handoff"].active {
+      background: rgba(245, 158, 11, 0.24);
+      border-color: var(--amber);
+      color: #ffffff;
     }
     #dmOutput {
       min-height: 260px;
@@ -538,7 +548,7 @@
         <div class="card guide-card">
           <details>
             <summary>
-              <span>📖 使い方3ステップ ＆ 営業ルール（必読）</span>
+              <span>📖 使い方・売れる2段トーク ＆ 営業ルール（必読）</span>
               <span style="font-size:0.74rem;color:var(--muted);white-space:nowrap;flex-shrink:0;">開く</span>
             </summary>
             <div class="guide-body">
@@ -548,11 +558,29 @@
                 <li>下の完成画像を<strong>保存（スマホは長押し→写真に保存OK）</strong></li>
                 <li><strong>DM文面をコピー</strong>して、画像と一緒にInstagramやXのDMへ送信！</li>
               </ol>
-              <strong>報酬の仕組み（初期費用は自由設定）</strong>
+
+              <strong>🎯 売れるお店の探し方（狙い目3選）</strong>
               <ul>
-                <li>初期 10,000円 → 報酬目安 <strong>約 4,750円</strong> ／ 初期 15,000円 → <strong>約 9,500円</strong> ／ 初期 20,000円 → <strong>約 14,250円</strong></li>
-                <li>制作・公開・毎月の保守管理（月額5,000円）はすべて制作側で丸投げ対応します。</li>
+                <li>Googleマップで口コミ★4以上なのに<strong>「ウェブサイト空欄」または「インスタURLだけ」</strong>の個人店（整体・美容室・ネイル・ジム・カフェ等）</li>
+                <li>HPはあるが<strong>スマホで見ると文字が小さくて古い</strong>地元業者（リフォーム・清掃・工務店・士業）</li>
+                <li>Instagramで最近オープンしたばかりの店舗アカウント</li>
               </ul>
+
+              <strong>💡 成約率を上げる「2段構えトーク」（おすすめ）</strong>
+              <ol>
+                <li><strong>まずは標準の「初期10,000円（通常20,000円の半額モニター）」で打診</strong>（成約報酬 <strong>5,000円</strong>）</li>
+                <li>金額で迷われたら切り札発動 → <strong>「公開後の実績掲載と一言レビューにご協力いただけるなら、特別モニター価格の初期5,000円にできます！」</strong>（成約報酬 <strong>2,500円</strong>・専用タブあり）</li>
+              </ol>
+
+              <strong>💰 紹介報酬ルール（初期費用のちょうど50%・手数料差し引きなし！）</strong>
+              <ul>
+                <li>初期 <strong>5,000円</strong>（レビュー割・切り札）→ 報酬 <strong>2,500円 / 件</strong></li>
+                <li>初期 <strong>10,000円</strong>（標準おすすめ）→ 報酬 <strong>5,000円 / 件</strong></li>
+                <li>初期 <strong>15,000円</strong>（対面・紹介）→ 報酬 <strong>7,500円 / 件</strong></li>
+                <li>初期 <strong>20,000円</strong>（法人・通常定価）→ 報酬 <strong>10,000円 / 件</strong></li>
+                <li>※制作・公開・毎月の保守管理（月額5,000円）はすべて制作側で丸投げ対応。決済手数料は制作側負担のためキリのいい50%をそのままお支払いします！</li>
+              </ul>
+
               <div class="ng-box">
                 <strong>⚠️ 必ず守る4ルール（トラブル防止）</strong>
                 <ul>
@@ -683,25 +711,27 @@
         <div class="card" style="margin-bottom:0;">
           <h2>3. 初期費用の設定 ＆ DM文面コピー</h2>
           <div class="field">
-            <label>お客さんに提示する初期費用（自由に選べます）</label>
+            <label>お客さんに提示する初期費用（まずは1万円がおすすめ）</label>
             <select id="pricePlan">
-              <option value="10000">初期10,000円＋月額5,000円</option>
-              <option value="15000" selected>初期15,000円＋月額5,000円</option>
-              <option value="20000">初期20,000円＋月額5,000円</option>
+              <option value="10000" selected>初期10,000円＋月5,000円（標準・おすすめ）</option>
+              <option value="5000">初期5,000円＋月5,000円（レビュー割・切り札）</option>
+              <option value="15000">初期15,000円＋月5,000円（対面・紹介向け）</option>
+              <option value="20000">初期20,000円＋月5,000円（法人・通常定価）</option>
             </select>
           </div>
 
           <div class="reward-banner">
-            <div class="reward-label">💰 この設定で1件成約したときの紹介報酬目安</div>
-            <div class="reward-amount" id="rewardAmount">約 9,500円 / 件</div>
-            <div class="reward-sub" id="rewardDetail">初期15,000円 − 制作ベース5,000円 ＝ 上乗せ10,000円（決済手数料目安5%控除後）</div>
+            <div class="reward-label">💰 この設定で1件成約したときの紹介報酬（ちょうど50%）</div>
+            <div class="reward-amount" id="rewardAmount">5,000円 / 件</div>
+            <div class="reward-sub" id="rewardDetail">初期費用10,000円のちょうど半分（決済手数料は制作側負担・端数なし）</div>
           </div>
 
           <div class="dm-tabs" id="dmTabs">
             <button type="button" class="dm-tab active" data-mode="ig_first">IG先出し画像DM（1通目）</button>
             <button type="button" class="dm-tab" data-mode="x_first">X DM（1通目・URLなし）</button>
             <button type="button" class="dm-tab" data-mode="reply_second">返信後の2通目（デモ案内）</button>
-            <button type="button" class="dm-tab" data-mode="handoff">制作担当へ引き継ぎ報告</button>
+            <button type="button" class="dm-tab" data-mode="downsell_5000">渋られた時（5,000円レビュー割）</button>
+            <button type="button" class="dm-tab" data-mode="handoff">📤 制作担当へ引き継ぎ報告（興味あり・受注時）</button>
           </div>
 
           <textarea id="dmOutput"></textarea>
