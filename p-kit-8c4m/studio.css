@@ -1,0 +1,17 @@
+.proposal-tools{width:100%;display:grid;gap:9px;min-width:0;margin:0 auto 14px}
+.proposal-tools .design-row{display:flex;flex-wrap:wrap;gap:6px}
+.proposal-tools :is(button,label){flex:1 1 auto;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:8px 7px;cursor:pointer;font:600 13px/1.4 system-ui;margin:0;border:1px solid #41546b;color:#f6faff;background:#1e3045;border-radius:5px}
+.proposal-tools :is(button:hover,label:hover,label:focus-within){border-color:#63ddfc}
+.proposal-tools [aria-pressed=true],.proposal-tools [aria-expanded=true]{background:#69dbfc;color:#062536}
+.proposal-tools input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#pairView[hidden]{display:none}
+#pairView #pairCanvas{width:100%;height:auto;max-width:none;max-height:none;display:block}
+#pairSave{width:100%}
+.canvas-wrap:has(.proposal-tools){min-width:0;position:static;max-height:none}
+@media(max-width:680px){
+  body>header{display:flex;flex-wrap:wrap;padding:10px;gap:6px;position:static}
+  body>header h1{font-size:15px}
+  header .badge-local{display:none}
+  .header-actions{width:100%}
+  .header-actions button{flex:1;font-size:12px;padding:8px}
+}

@@ -1,0 +1,94 @@
+.brand.sample-brand{position:relative;padding-left:42px;min-height:36px;align-content:center}
+.sample-brand .sample-mark{position:absolute;left:0;top:50%;transform:translateY(-50%)}
+@media(max-width:460px){
+  .brand.sample-brand{padding-left:33px}
+  .sample-brand .sample-mark{width:27px;height:27px}
+  .sample-brand strong:not(.serif){font-size:15px}
+  .sample-brand small{letter-spacing:0}
+}
+@media(max-width:359px){.brand.sample-brand strong:not(.serif){font-size:13px}}
+@media(min-width:761px){
+  body .lp-shell{max-width:none;padding-bottom:0}
+  .lp-shell .lp-header{padding-inline:max(28px,calc((100% - 1024px)/2))}
+  .lp-shell .sticky-line{display:none}
+  body:has(#line-reserve) .lp-shell .cover{min-height:484px;align-items:center}
+  body:has(#line-reserve) .lp-shell .caption{padding:56px 28px}
+  body:has(#line-reserve) .lp-shell .caption a{display:inline-flex}
+  body:has(#line-reserve) .lp-shell .showcase h1{font-size:48px}
+  body:has(#line-reserve) .lp-shell .samples img{aspect-ratio:1.6}
+  body:has(#line-reserve) .lp-shell .highlights{font-size:15px}
+  .lp-shell .sec{padding:56px max(28px,calc((100% - 990px)/2))}
+  .lp-shell .stack:has(.card){display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .lp-shell .line-btn{max-width:410px}
+}
+body .demo-banner{padding:6px 4px;font:500 11px/1.5 system-ui;text-align:center;letter-spacing:0}
+body :is(h1,h2,h3){text-wrap:balance;line-break:strict;letter-spacing:0}
+body :is(section,h2)[id]{scroll-margin-top:96px}
+.showcase{background:#fff;color:#212824;text-align:center;padding-bottom:32px}
+.cover{position:relative;isolation:isolate;display:grid;align-items:center;min-height:484px;text-align:left;color:white;background:#202622}
+.cover img,.cover:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.cover:after{content:"";background:linear-gradient(90deg,#071411ed,rgba(8,17,14,.56) 44%,transparent 88%);z-index:-1}
+.caption{width:min(1080px,100%);padding:56px 28px;margin:auto}
+.showcase h1{color:white;font:600 54px/1.34 "Yu Mincho",serif;margin:0}
+.showcase p{color:inherit;margin:14px 0 24px;font-size:16px}
+.caption a,.section-link{display:inline-flex;align-items:center;justify-content:center;font-weight:bold;font-size:15px;text-decoration:none}
+.caption a{background:var(--brand);color:white;border-radius:6px;padding:15px 30px}
+.caption a:hover{filter:brightness(1.12)}
+.section-link{color:var(--brand);padding:14px 12px;border-bottom:1px solid}
+.highlights{display:flex;width:min(780px,100%);margin:0 auto;align-items:center;padding:25px 0;font-size:15px;font-weight:bold;color:var(--brand)}
+.highlights span{flex:1}
+.highlights span+span{border-left:1px solid #ddd}
+.samples{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:800px;margin:0 auto 12px;padding:0 20px}
+.samples figure{margin:0}
+.samples img{width:100%;display:block;aspect-ratio:1.6;object-fit:cover;object-position:50% 34%;border-radius:6px}
+.samples figcaption{font:600 16px/1.6 "Yu Mincho",serif;margin-top:10px}
+.trial{max-width:940px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;margin:0 auto 12px;gap:14px;padding:24px;background:#f6f8fa}
+.trial b{color:var(--brand)}
+.trial span+span:before{content:"→";margin-right:14px;color:var(--brand)}
+body:has(#chat-fab) .showcase h1,body:has(#apply) .showcase h1{font-family:inherit;font-weight:900}
+body:has(#apply) .cover img{object-position:50% 27%;width:64%;left:auto}
+body:has(#apply) .cover:after{background:linear-gradient(90deg,#101522 36%,transparent 78%)}
+body:has(#line-reserve) .cover{min-height:380px;align-items:end}
+body:has(#line-reserve) .caption{padding:32px 22px}
+body:has(#line-reserve) .showcase h1{font-size:32px}
+body:has(#line-reserve) .samples img{aspect-ratio:.85}
+body:has(#line-reserve) .samples{gap:9px;padding:0 14px}
+body:has(#line-reserve) .samples figcaption{font-size:14px}
+body:has(#line-reserve) .highlights{font-size:12px}
+body:has(#line-reserve) .header-pill,body:has(#line-reserve) .caption a{display:none}
+.compare{position:relative;width:min(92%,760px);margin:auto;aspect-ratio:1.7;--split:50%;overflow:hidden;border-radius:6px}
+.compare img,.compare input{position:absolute;inset:0;width:100%;height:100%;margin:0;object-fit:cover}
+.compare img:nth-child(2){clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.compare i{position:absolute;left:var(--split);height:100%;width:3px;background:white;transform:translateX(-50%)}
+.compare i:after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;color:#11332f;background:white;font:700 24px/44px system-ui;width:44px}
+.compare input{opacity:0;cursor:ew-resize;touch-action:pan-y}
+.compare:focus-within{outline:3px solid var(--brand)}
+.compare b{position:absolute;top:12px;left:12px;color:white;background:#111c;padding:4px 10px;font-size:13px}
+.compare b+b{left:auto;right:12px}
+.showcase .compare-note{font-size:13px;margin:8px 0}
+body:has(#chat-fab) .chat-fab{background:#1648af}
+@media(max-width:760px){
+  .cover{min-height:355px;align-items:end}
+  .caption{padding:28px 20px;margin:0 auto;text-shadow:0 1px 5px #0007}
+  .showcase h1,body:has(#line-reserve) .showcase h1{font-size:29px}
+  .showcase .caption p{font-size:14px;line-height:1.65;margin:10px 0 0;text-wrap:pretty}
+  .caption a{display:none}
+  body:has(#chat-fab) .caption a{display:inline-flex;margin-top:18px}
+  body:has(#apply) .cover img{width:100%;object-position:50% 28%}
+  .cover:after,body:has(#apply) .cover:after{background:linear-gradient(0deg,#101514ef,rgba(9,15,13,.63) 36%,transparent 80%)}
+  body:has(#chat-fab) .cover:after{background:linear-gradient(0deg,#081c36ed,#081c36aa 56%,transparent)}
+  body:has(#chat-fab) .trial{margin-bottom:72px}
+  .highlights{font-size:12px;padding:18px 0}
+  .samples{gap:10px;padding:0 14px}
+  .samples img{aspect-ratio:1.05}
+  .samples figcaption{font-size:13px}
+  .trial{font-size:14px;display:grid;gap:6px;padding:16px}
+  .trial span+span:before{content:"↓";display:block;margin:0}
+  body:has(#apply) .header-cta{display:none}
+  body .brand-text span{font-size:13px}
+  body .brand-text small{font-size:9px}
+  .compare{aspect-ratio:1.22}
+  body .chat-panel{max-width:calc(100vw - 24px);max-height:75dvh}
+  body:has(.mobile-bar,.mobile-cta-bar,.sticky-line,.mobile-sticky){padding-bottom:76px}
+}
+@media(max-width:359px){.highlights,body:has(#line-reserve) .highlights{font-size:11px}body .brand-text span{font-size:11px}}

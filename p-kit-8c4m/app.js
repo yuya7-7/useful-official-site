@@ -48,14 +48,14 @@
       label: "整体・接骨院",
       shopName: "〇〇整体院",
       areaText: "〇〇市〇〇区｜〇〇駅 徒歩3分",
-      headline: "つらい肩こり・腰痛を\n根本からすっきり改善",
-      subcopy: "国家資格・丁寧なカウンセリングで初めての方も安心",
-      badges: "完全個室、当日予約OK、初回体験あり",
+      headline: "肩こり・腰痛に、\nやさしい整体を。",
+      subcopy: "完全個室で、姿勢と呼吸から丁寧に整えます。",
+      badges: "駅徒歩4分、完全予約制、平日20時まで",
       menus:
         "初回限定 根本改善整体（60分） | 4,980円\n姿勢・骨盤バランス矯正 | 6,600円\n肩こり・自律神経ケアコース | 7,200円",
-      ctaPrimary: "LINEでかんたん予約",
-      ctaSecondary: "アクセス・電話",
-      primaryColor: "#2d5a4c",
+      ctaPrimary: "LINEで予約・相談",
+      ctaSecondary: "施術メニュー",
+      primaryColor: "#226453",
       accentColor: "#c28e5c",
       bgOuterTop: "#eef4f0",
       bgOuterBottom: "#dce8e1",
@@ -70,14 +70,14 @@
       label: "美容・ネイル・エステ",
       shopName: "Salon 〇〇",
       areaText: "〇〇エリア｜完全予約制プライベートサロン",
-      headline: "大人女性のための\nご褒美ケア＆似合わせ施術",
-      subcopy: "Instagramからのご予約多数・丁寧なマンツーマン対応",
-      badges: "完全個室、夜20時まで営業、LINE予約OK",
+      headline: "肌と心をほどく、\n私のための時間。",
+      subcopy: "肌管理とドライヘッドスパを、完全個室で。",
+      badges: "初回30%OFF、完全個室、LINE予約",
       menus:
         "ご新規様限定 ケアコース | 5,900円\n人気No.1 オーダーメイド施術 | 7,800円\nメンテナンス・リペア | 4,500円",
-      ctaPrimary: "LINEで空き状況を見る",
-      ctaSecondary: "メニュー詳細",
-      primaryColor: "#8e5952",
+      ctaPrimary: "初回クーポンを受け取る",
+      ctaSecondary: "限定メニュー",
+      primaryColor: "#935b56",
       accentColor: "#b57c75",
       bgOuterTop: "#f9efed",
       bgOuterBottom: "#eadad5",
@@ -92,14 +92,14 @@
       label: "カフェ・飲食",
       shopName: "珈琲と季節菓子 〇〇",
       areaText: "〇〇駅 徒歩5分｜テイクアウト・貸切可",
-      headline: "自家焙煎の香りと\nほっと一息つける隠れ家",
-      subcopy: "こだわりのハンドドリップと手作りランチをご用意",
-      badges: "Wi-Fi完備、テイクアウトOK、駐車場あり",
+      headline: "一杯の珈琲と、\nほっとする午後。",
+      subcopy: "自家焙煎の珈琲と、季節の焼き菓子を。",
+      badges: "自家焙煎、店内仕込み、季節のタルト",
       menus:
         "本日のハンドドリップ珈琲 | 580円\n季節の特製ランチプレート | 1,380円\n自家製バスクチーズケーキ | 650円",
-      ctaPrimary: "お席・テイクアウト予約",
-      ctaSecondary: "アクセス・営業時間",
-      primaryColor: "#4a3326",
+      ctaPrimary: "メニューを見る",
+      ctaSecondary: "営業時間・地図",
+      primaryColor: "#975225",
       accentColor: "#b87333",
       bgOuterTop: "#f6efe6",
       bgOuterBottom: "#e8dac8",
@@ -114,14 +114,14 @@
       label: "ジム・教室",
       shopName: "PERSONAL GYM 〇〇",
       areaText: "〇〇駅 徒歩2分｜手ぶらで通える完全個室",
-      headline: "無理なく続く指導で\n2ヶ月で理想のカラダへ",
-      subcopy: "運動初心者9割・食事サポート付きでリバウンド防止",
-      badges: "無料体験あり、ウェア貸出無料、早朝〜22時",
+      headline: "動ける体を、\n続けられる習慣で。",
+      subcopy: "週2回、50分。専属トレーナーと始める2ヶ月。",
+      badges: "完全個室、手ぶらOK、食事サポート",
       menus:
         "初回カウンセリング＆体験（60分） | 無料\n月額通い放題ライトプラン | 19,800円〜\n2ヶ月集中ボディメイク | 98,000円",
-      ctaPrimary: "無料体験を申し込む",
-      ctaSecondary: "料金・アクセス",
-      primaryColor: "#0f172a",
+      ctaPrimary: "無料体験を予約する",
+      ctaSecondary: "料金プラン",
+      primaryColor: "#c64c06",
       accentColor: "#d97706",
       bgOuterTop: "#e2e8f0",
       bgOuterBottom: "#cbd5e1",
@@ -136,14 +136,14 @@
       label: "リフォーム・実業",
       shopName: "〇〇ホームサービス",
       areaText: "〇〇市・近郊エリア対応｜見積り無料",
-      headline: "地域の住まいトラブルを\n明朗会計でスピード解決",
-      subcopy: "小さな修繕から水回り・外装リフォームまで自社施工",
-      badges: "見積り無料、追加請求なし、最短即日対応",
+      headline: "水回りから、\n暮らしを変える。",
+      subcopy: "小さな修繕も、キッチンの入れ替えも。",
+      badges: "現地調査無料、自社施工、地域密着",
       menus:
         "水回り・クロス張り替え | 38,000円〜\nハウスクリーニング一式 | 18,000円〜\n外壁・屋根の無料点検 | 0円",
-      ctaPrimary: "LINEで写真を送って見積り",
-      ctaSecondary: "電話で相談する",
-      primaryColor: "#1b5e4b",
+      ctaPrimary: "無料見積りを相談",
+      ctaSecondary: "施工事例を見る",
+      primaryColor: "#bb4e14",
       accentColor: "#ea580c",
       bgOuterTop: "#e9f2ee",
       bgOuterBottom: "#d5e6de",
@@ -158,14 +158,14 @@
       label: "法人・BtoB",
       shopName: "株式会社〇〇",
       areaText: "〇〇県〇〇市｜法人・中小企業サポート",
-      headline: "現場に寄り添う提案で\n御社の課題を最短解決",
-      subcopy: "スマホ最適化＋24時間対応AIチャット相談にも対応",
-      badges: "実績多数、オンライン相談可、最短翌日回答",
+      headline: "手作業を減らし、\n本業に集中。",
+      subcopy: "集計の自動化から、社内AIの導入まで。",
+      badges: "中小企業向け、業務効率化、AI導入支援",
       menus:
         "初回課題ヒアリング・診断 | 無料\nスポット導入・改善支援 | 50,000円〜\n継続運用・保守サポート | 月額 5,000円〜",
-      ctaPrimary: "無料相談・資料請求",
-      ctaSecondary: "会社概要・実績",
-      primaryColor: "#0f2942",
+      ctaPrimary: "無料相談を予約する",
+      ctaSecondary: "導入事例を見る",
+      primaryColor: "#1655ba",
       accentColor: "#2563eb",
       bgOuterTop: "#e8f0fa",
       bgOuterBottom: "#d6e4f5",
@@ -226,6 +226,8 @@
   let latestDataUrl = "";
   let renderTimer = null;
   const imageCache = {};
+  const studio = createProposalStudio({presets:PRESETS, applyPreset, refresh:()=>renderAll(true),
+    state:getState, cover:drawCoverImage, toast:showToast, filename:sanitizeFilename});
 
   function fnv1aHex(str) {
     let h = 0x811c9dc5;
@@ -299,6 +301,7 @@
   }
 
   function applyPreset(key) {
+    studio.reset();
     const p = PRESETS[key] || PRESETS.seitai;
     currentPresetKey = PRESETS[key] ? key : "seitai";
 
@@ -566,22 +569,12 @@
     ctx.fillStyle = "rgba(15, 23, 42, 0.08)";
     ctx.fillRect(sx, headerY + headerH - 2, sw, 2);
 
-    fillRoundRect(ctx, sx + 28, headerY + 26, 14, 36, 7, s.primaryColor);
-    const brandSize = fitFontSize(ctx, s.shopName, 430, 30, 20, "700");
-    ctx.font = `700 ${brandSize}px ${CANVAS_FONT}`;
+    studio.logo(ctx,sx+18,headerY+13,62);
+    ctx.font = '700 32px sans-serif';
     ctx.fillStyle = s.preset.textDark;
-    ctx.textAlign = "left";
-    ctx.textBaseline = "middle";
-    ctx.fillText(s.shopName, sx + 54, headerY + 45);
-
-    const miniCtaText = s.lineGreenCta ? "LINE予約" : "ご予約・相談";
-    ctx.font = `700 20px ${CANVAS_FONT}`;
-    const miniW = ctx.measureText(miniCtaText).width + 30;
-    const miniX = sx + sw - 74 - miniW;
-    fillRoundRect(ctx, miniX, headerY + 24, miniW, 40, 20, s.lineGreenCta ? "#06C755" : s.primaryColor);
-    ctx.fillStyle = "#ffffff";
-    ctx.textAlign = "center";
-    ctx.fillText(miniCtaText, miniX + miniW / 2, headerY + 45);
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(s.shopName,sx+96,headerY+45,sw-178);
 
     for (let i = 0; i < 3; i++) {
       fillRoundRect(ctx, sx + sw - 54, headerY + 32 + i * 11, 28, 3.5, 2, s.preset.textDark);
@@ -590,85 +583,8 @@
     // Hero
     const heroY = headerY + headerH;
     const heroH = 476;
-    const heroImg = imageCache[s.presetKey];
-
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(sx, heroY, sw, heroH);
-    ctx.clip();
-
-    if (heroImg) {
-      drawCoverImage(ctx, heroImg, sx, heroY, sw, heroH);
-    } else {
-      ctx.fillStyle = s.primaryColor;
-      ctx.fillRect(sx, heroY, sw, heroH);
-    }
-
-    const heroGrad = ctx.createLinearGradient(0, heroY, 0, heroY + heroH);
-    heroGrad.addColorStop(0, "rgba(15, 23, 42, 0.28)");
-    heroGrad.addColorStop(0.42, "rgba(15, 23, 42, 0.45)");
-    heroGrad.addColorStop(1, "rgba(15, 23, 42, 0.86)");
-    ctx.fillStyle = heroGrad;
-    ctx.fillRect(sx, heroY, sw, heroH);
-
-    if (s.areaText) {
-      const areaLabel = `📍 ${s.areaText}`;
-      const areaFont = fitFontSize(ctx, areaLabel, sw - 96, 21, 16, "700");
-      ctx.font = `700 ${areaFont}px ${CANVAS_FONT}`;
-      const aw = Math.min(ctx.measureText(areaLabel).width + 32, sw - 56);
-      fillRoundRect(ctx, sx + 28, heroY + 26, aw, 42, 21, "rgba(15, 23, 42, 0.68)");
-      strokeRoundRect(ctx, sx + 28, heroY + 26, aw, 42, 21, "rgba(255, 255, 255, 0.35)", 1.5);
-      ctx.fillStyle = "#ffffff";
-      ctx.textAlign = "left";
-      ctx.textBaseline = "middle";
-      ctx.fillText(areaLabel, sx + 44, heroY + 48);
-    }
-
-    ctx.font = `800 44px ${CANVAS_FONT}`;
-    const hLines = wrapLines(ctx, s.headline || s.shopName, sw - 64, 3);
-    const headlineLineH = 58;
-    const ctaHeroH = 74;
-    const ctaHeroY = heroY + heroH - ctaHeroH - 28;
-    const subY = ctaHeroY - 34;
-    const headlineStartY = subY - hLines.length * headlineLineH - 8;
-
-    ctx.fillStyle = "#ffffff";
-    ctx.textAlign = "left";
-    ctx.textBaseline = "top";
-    ctx.shadowColor = "rgba(0, 0, 0, 0.45)";
-    ctx.shadowBlur = 12;
-    hLines.forEach((line, i) => {
-      ctx.fillText(line, sx + 32, headlineStartY + i * headlineLineH);
-    });
-    ctx.shadowBlur = 0;
-
-    if (s.subcopy) {
-      const subFont = fitFontSize(ctx, s.subcopy, sw - 64, 22, 16, "500");
-      ctx.font = `500 ${subFont}px ${CANVAS_FONT}`;
-      ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
-      ctx.textBaseline = "middle";
-      ctx.fillText(s.subcopy, sx + 32, subY);
-    }
-
-    const primaryCtaBg = s.lineGreenCta ? "#06C755" : s.accentColor;
-    ctx.save();
-    ctx.shadowColor = "rgba(0, 0, 0, 0.28)";
-    ctx.shadowBlur = 18;
-    ctx.shadowOffsetY = 6;
-    fillRoundRect(ctx, sx + 32, ctaHeroY, sw - 64, ctaHeroH, 16, primaryCtaBg);
-    ctx.restore();
-
-    const heroBtnLabel = `${s.ctaPrimary}  →`;
-    const btnFont = fitFontSize(ctx, heroBtnLabel, sw - 120, 27, 20, "700");
-    ctx.font = `700 ${btnFont}px ${CANVAS_FONT}`;
-    ctx.fillStyle = "#ffffff";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText(heroBtnLabel, sx + sw / 2, ctaHeroY + ctaHeroH / 2 + 1);
-
-    ctx.restore();
-
-    // Trust badges
+    const heroImg = studio.assets.photo || imageCache[s.presetKey];
+    studio.hero(ctx,s,heroImg,sx,heroY,sw,heroH);
     let curY = heroY + heroH + 26;
     const badgeList = s.badges.length ? s.badges : ["スマホ最適化", "かんたん予約", "初回歓迎"];
     const gap = 14;
@@ -802,6 +718,7 @@
     const btnH = 74;
     const leftBtnW = 248;
     const rightBtnW = sw - 56 - leftBtnW - 14;
+    studio.update(s,heroImg);
 
     fillRoundRect(ctx, sx + 28, btnY, leftBtnW, btnH, 14, "#f1f5f9");
     strokeRoundRect(ctx, sx + 28, btnY, leftBtnW, btnH, 14, "#cbd5e1", 1.5);
@@ -948,7 +865,7 @@ https://useful-studio57.com/demos/
   async function saveOrSharePng() {
     renderCanvasAndSyncImg();
     const s = getState();
-    const filename = `proposal_${sanitizeFilename(s.shopName)}_${s.presetKey}.png`;
+    const filename = `proposal_${sanitizeFilename(s.shopName)}_${s.presetKey}_${studio.look}.png`;
 
     // On touch/mobile browsers with Web Share API file support, open native share sheet (Save to Photos / Instagram / LINE)
     const isTouchDevice =

@@ -9,32 +9,31 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="../showcase.css">
 </head>
 <body>
-  <div class="demo-banner">※こちらは Useful Studio 57 による制作サンプル（成約特化・縦長セールスLPデモ）です。実在の店舗とは一切関係ありません。</div>
+  <div class="demo-banner">Useful Studio 57　制作サンプル｜架空の店舗です</div>
   <header class="lp-header">
     <div class="container header-inner">
-      <div class="brand">USEFUL <span>GYM</span></div>
+      <div class="sample-brand brand"><img class="sample-mark" src="sample-logo.svg" alt="" width="34" height="34">USEFUL <span>GYM</span></div>
       <a href="#apply" class="header-cta">無料体験を予約する</a>
     </div>
   </header>
 
   <main>
     <!-- Hero -->
-    <section class="hero">
-      <img src="assets/images/hero.jpg" alt="完全個室のモダンなパーソナルジム空間" class="hero-bg">
-      <div class="container hero-inner">
-        <span class="campaign-pill">今月先着5名様限定｜入会金 33,000円 → 0円（サンプル企画）</span>
-        <h1>無理な糖質制限なし。<br>2ヶ月で<em>一生モノの体と習慣</em>を<br>手に入れる。</h1>
-        <p class="hero-lead">週2回・50分の完全個室トレーニング＋毎日のLINE食事サポート。仕事が忙しい30〜50代の方でも挫折しない科学的なボディメイクプログラムです。</p>
-        <div class="medals">
-          <div class="medal">完全個室・マンツーマン</div>
-          <div class="medal">手ぶらOK（ウェア無料）</div>
-          <div class="medal">毎日LINE食事サポート</div>
+    <section class="showcase" style="--brand:#c64c06">
+      <div class="cover">
+        <img src="../trainer.webp" alt="USEFUL GYMのイメージ">
+        <div class="caption">
+          <h1>動ける体を、<br>続けられる習慣で。</h1>
+          <p>週2回、50分。専属トレーナーと始める2ヶ月。</p>
+          <a href="#apply">無料体験を予約する　→</a>
         </div>
-        <a href="#apply" class="cta-btn">無料カウンセリング＆体験を予約する →</a>
-        <p class="cta-sub">※所要60分・無理な勧誘は一切ありません（サンプル表記）</p>
       </div>
+      <div class="highlights"><span>完全個室</span><span>手ぶらOK</span><span>食事サポート</span></div>
+      <div class="trial"><b>初回体験の60分</b><span>カウンセリング</span><span>体験トレーニング</span><span>プラン相談</span></div>
+      <a class="section-link" href="#plans">料金プラン　↓</a>
     </section>
 
     <!-- Pain -->
@@ -143,7 +142,7 @@
       <div class="container">
         <div class="section-head">
           <span class="section-label">Pricing</span>
-          <h2 class="section-title">分かりやすい料金プラン（税込）</h2>
+          <h2 id="plans" class="section-title">分かりやすい料金プラン（税込）</h2>
         </div>
         <div class="grid-3">
           <article class="card">

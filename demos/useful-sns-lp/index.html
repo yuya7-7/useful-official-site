@@ -9,29 +9,30 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="../showcase.css">
 </head>
 <body>
   <div class="lp-shell">
-    <div class="demo-banner">※Useful Studio 57 制作サンプル（Instagram・LINE流入特化スマホLP）実在の店舗とは関係ありません。</div>
+    <div class="demo-banner">Useful Studio 57　制作サンプル｜架空の店舗です</div>
     <header class="lp-header">
-      <div class="brand serif">USEFUL <span>BEAUTY</span></div>
+      <div class="sample-brand brand serif"><img class="sample-mark" src="sample-logo.svg" alt="" width="34" height="34">USEFUL <span>BEAUTY</span></div>
       <a href="#line-reserve" class="header-pill">LINE予約</a>
     </header>
 
     <main>
-      <section class="hero">
-        <div class="hero-photo">
-          <img src="assets/images/hero.jpg" alt="清潔感のある完全個室ビューティーサロン空間">
-          <span class="sns-tag">Instagram・LINE限定LP</span>
+      <section class="showcase" style="--brand:#935b56">
+      <div class="cover">
+        <img src="assets/images/hero.jpg" alt="USEFUL BEAUTYのイメージ">
+        <div class="caption">
+          <h1>肌と心をほどく、<br>私のための時間。</h1>
+          <p>肌管理とドライヘッドスパを、完全個室で。</p>
+          <a href="#line-reserve">初回クーポンを受け取る　→</a>
         </div>
-        <div class="hero-body">
-          <span class="coupon-badge">Instagram経由限定｜初回30%OFFクーポン配布中</span>
-          <h1 class="serif">1回で違いを実感。<br>大人の肌管理＆<br>極上ドライヘッドスパ</h1>
-          <p>毛穴・くすみ・眼精疲労を完全個室でリセット。SNSからのご予約は公式LINEで30秒完結します。</p>
-          <a href="#line-reserve" class="line-btn">公式LINEでクーポンを受け取る →</a>
-          <p class="btn-note">※24時間いつでも空き状況チェック・キャンセル変更OK</p>
-        </div>
-      </section>
+      </div>
+      <div class="highlights"><span>初回30%OFF</span><span>完全個室</span><span>LINE予約</span></div>
+      <div class="samples"><figure><img loading="lazy" src="../skin.webp" alt="フェイシャル"><figcaption>フェイシャル</figcaption></figure><figure><img loading="lazy" src="../spa.webp" alt="ヘッドスパ"><figcaption>ヘッドスパ</figcaption></figure></div>
+      <a class="section-link" href="#offers">限定メニュー　↓</a>
+    </section>
 
       <section class="sec sec--soft">
         <div class="sec-head">
@@ -60,7 +61,7 @@
       <section class="sec sec--white">
         <div class="sec-head">
           <span class="sec-label">SNS Special Menu</span>
-          <h2 class="sec-title serif">Instagram・LINE限定メニュー</h2>
+          <h2 id="offers" class="sec-title serif">Instagram・LINE限定メニュー</h2>
         </div>
         <div class="stack">
           <article class="card menu-card">

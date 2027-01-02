@@ -9,12 +9,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="../showcase.css">
 </head>
 <body>
-  <div class="demo-banner">※こちらは Useful Studio 57 による制作サンプル（架空の飲食店・カフェデモ）です。実在の店舗とは一切関係ありません。</div>
+  <div class="demo-banner">Useful Studio 57　制作サンプル｜架空の店舗です</div>
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#" class="brand">
+      <a href="#" class="sample-brand brand"><img class="sample-mark" src="sample-logo.svg" alt="" width="34" height="34">
         <small>ROASTERY &amp; BAKE</small>
         <strong class="serif">喫茶 ユーズフル</strong>
       </a>
@@ -34,17 +35,18 @@
   </header>
 
   <main>
-    <section class="hero">
-      <img src="assets/images/hero.jpg" alt="自家焙煎ラテと季節の焼き菓子が並ぶ喫茶 ユーズフルのカウンター" class="hero-bg">
-      <div class="container hero-content">
-        <span class="hero-badge">SAMPLE CITY / 自家焙煎珈琲と焼き菓子</span>
-        <h1 class="serif">一杯の珈琲と、<br>ほっと息をつける午後を。</h1>
-        <p>毎朝店内で少量ずつ焙煎するシングルオリジン珈琲と、バターの香り豊かな焼き菓子。おひとりでも気兼ねなく過ごせる静かな喫茶店です。</p>
-        <div class="btn-group">
-          <a href="#menu" class="btn btn--amber">メニューを見る</a>
-          <a href="#access" class="btn btn--ghost">アクセス・営業時間</a>
+    <section class="showcase" style="--brand:#975225">
+      <div class="cover">
+        <img src="assets/images/hero.jpg" alt="喫茶 ユーズフルのイメージ">
+        <div class="caption">
+          <h1>一杯の珈琲と、<br>ほっとする午後。</h1>
+          <p>自家焙煎の珈琲と、季節の焼き菓子を。</p>
+          <a href="#menu">メニューを見る　→</a>
         </div>
       </div>
+      <div class="highlights"><span>自家焙煎</span><span>店内仕込み</span><span>季節のタルト</span></div>
+      <div class="samples"><figure><img loading="lazy" src="../coffee.webp" alt="ブレンド　580円"><figcaption>ブレンド　580円</figcaption></figure><figure><img loading="lazy" src="../tart.webp" alt="季節のタルト　620円"><figcaption>季節のタルト　620円</figcaption></figure></div>
+      <a class="section-link" href="#access">営業時間・地図　↓</a>
     </section>
 
     <section id="concept" class="section section--white">

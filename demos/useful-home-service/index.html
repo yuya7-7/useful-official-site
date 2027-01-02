@@ -9,12 +9,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="../showcase.css">
 </head>
 <body>
-  <div class="demo-banner">※こちらは Useful Studio 57 による制作サンプル（地元実業・施工事例HPデモ）です。実在の事業者とは一切関係ありません。</div>
+  <div class="demo-banner">Useful Studio 57　制作サンプル｜架空の店舗です</div>
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#" class="brand">
+      <a href="#" class="sample-brand brand"><img class="sample-mark" src="sample-logo.svg" alt="" width="34" height="34">
         <small>サンプル市・地域密着リフォーム＆清掃</small>
         <strong>ユーズフル・ホームサービス</strong>
       </a>
@@ -35,25 +36,18 @@
   </header>
 
   <main>
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <div class="badges">
-            <span class="badge">サンプル市全域対応</span>
-            <span class="badge">現地調査・見積り無料</span>
-            <span class="badge">自社施工・追加請求なし</span>
-          </div>
-          <h1>水回りリフォームから<br>小さな修繕・清掃まで、<br>適正価格で丁寧に施工します。</h1>
-          <p>大手のような中間マージンを省いた自社一貫施工。キッチン・お風呂・クロス張替えからエアコン・水回りクリーニングまで、お住まいの困りごとを気軽に頼める地域密着店です。</p>
-          <div class="btn-group">
-            <a href="#contact" class="btn btn--orange">無料お見積りを依頼する →</a>
-            <a href="#works" class="btn btn--outline">施工事例・費用を見る</a>
-          </div>
-        </div>
-        <div class="hero-media">
-          <img src="assets/images/hero.jpg" alt="リフォーム完了後の明るく清潔なモダンリビング・キッチン">
+    <section class="showcase" style="--brand:#bb4e14">
+      <div class="cover">
+        <img src="assets/images/hero.jpg" alt="ユーズフル・ホームサービスのイメージ">
+        <div class="caption">
+          <h1>水回りから、<br>暮らしを変える。</h1>
+          <p>小さな修繕も、キッチンの入れ替えも。</p>
+          <a href="#contact">無料見積りを相談　→</a>
         </div>
       </div>
+      <div class="highlights"><span>現地調査無料</span><span>自社施工</span><span>地域密着</span></div>
+      <figure class="compare"><img src="../before.webp" alt="改修前のキッチン"><img src="../after.webp" alt="改修後のキッチン"><i></i><b>施工後</b><b>施工前</b><input type="range" value="50" aria-label="リフォーム後の表示割合"></figure><p class="compare-note">キッチン改修のイメージ比較（架空の施工例）</p>
+      <a class="section-link" href="#works">施工事例を見る　↓</a>
     </section>
 
     <section id="services" class="section section--white">
@@ -206,5 +200,6 @@
       }
     });
   </script>
+  <script src="../compare.js"></script>
 </body>
 </html>
