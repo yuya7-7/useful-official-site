@@ -1,0 +1,62 @@
+body.styled{--primary:var(--v-ink);--green-dark:var(--v-ink);--espresso:var(--v-ink);--rose:var(--v-ink);--rose-dark:var(--v-ink);--green:var(--v-ink);--accent:var(--v-trim)}
+body.styled .showcase .caption,body.styled .showcase .caption *{text-shadow:none}
+body.styled.gym.editorial .showcase .cover img{object-position:center 8%}
+body.styled .demo-banner{background:var(--v-ink);color:white}
+body.styled .brand.sample-brand{color:var(--v-ink)}
+body.styled.gym header,body.styled.gym .brand{background:#fff}
+body.styled.gym .brand span{color:var(--v-ink)}
+body.styled .showcase{display:flex;flex-direction:column;gap:22px;align-items:stretch}
+body.styled .showcase .cover{display:flex;align-items:stretch;min-height:0;background:var(--v-paper);color:var(--v-ink)}
+body.styled .showcase .cover:after{display:none}
+body.styled .showcase .cover img{width:46%;position:relative;left:auto;height:auto;min-width:0;aspect-ratio:1.22;z-index:auto;object-fit:cover;object-position:center;max-height:600px}
+body.styled .showcase .caption{width:54%;padding:50px 4%;margin:auto;text-align:left}
+body.styled .showcase .caption h1{font:600 46px/1.36 "Yu Mincho",serif;white-space:pre-line;color:inherit}
+body.styled .caption b{display:inline-block;font:700 13px/1.4 system-ui;margin-bottom:20px;border-top:3px solid var(--v-trim);padding-top:9px}
+body.styled .showcase .caption p{margin:16px 0;font:500 16px/1.7 system-ui}
+body.styled .showcase .caption a{border-radius:0;color:white;background:var(--v-ink)}
+body.editorial .cover{flex-direction:row-reverse}
+body.editorial .showcase .caption{padding-left:max(5%,calc(50% - 564px))}
+body.editorial:is(.corp,.cafe) .showcase .cover{background:var(--v-ink);color:white}
+body.editorial:is(.corp,.cafe) .showcase .caption a{background:white;color:var(--v-ink)}
+body.editorial:is(.corp,.cafe,.salon,.gym) .showcase .caption h1{font-family:system-ui;font-weight:800}
+body.editorial.salon .showcase .cover img{border-radius:50% 50% 0 0}
+body.editorial.gym .showcase .cover img{border-bottom-left-radius:120px}
+body.editorial .showcase .highlights{margin-top:-22px;background:var(--v-ink);color:white;width:100%;padding-inline:8%}
+body.expressive .showcase .cover{padding:36px max(4%,calc(50% - 550px));gap:4%;align-items:center}
+body.expressive .showcase .cover img{border-radius:48% 48% 6% 6%;aspect-ratio:1.15}
+body.expressive .showcase .caption{text-align:center;padding:30px 0}
+body.expressive .showcase .caption h1{font:900 46px/1.35 system-ui}
+body.expressive .showcase .caption a{border-radius:60px}
+body.expressive .caption b{border:none;background:var(--v-ink);color:white;padding:6px 16px;border-radius:30px}
+body.expressive .highlights{background:var(--v-paper)}
+body.expressive:is(.gym,.home) .showcase .cover{background:var(--v-ink);color:white}
+body.expressive:is(.gym,.home) .showcase .cover img{border-radius:0;clip-path:polygon(0 0,100% 0,89% 100%,0 100%)}
+body.expressive:is(.gym,.home) .caption :is(a,b){background:white;color:var(--v-ink);border-radius:0;border-left:6px solid var(--v-trim)}
+body.styled .showcase .section-link{align-self:center}
+body.styled .showcase .samples{width:100%}
+body.styled .showcase .trial{align-self:center}
+body.styled .showcase .compare{align-self:center}
+body.styled :is(.header-cta,.chat-fab){background:var(--v-ink);color:#fff}
+@media(prefers-reduced-motion:no-preference){
+  body.styled .caption{animation:enter-copy .36s ease-out}
+  body.expressive .caption{animation-name:rise-copy}
+  @keyframes enter-copy{from{transform:translateX(-12px)}}
+  @keyframes rise-copy{from{transform:translateY(12px)}}
+}
+@media(max-width:1020px){
+  body.styled .showcase .caption h1{font-size:34px}
+}
+@media(max-width:760px){
+  body.styled .showcase .cover{flex-direction:column;padding:0;gap:0}
+  body.styled .showcase .cover img{width:100%;height:235px;aspect-ratio:auto;object-position:center 36%;border-radius:0}
+  body.styled .showcase .caption{width:100%;padding:20px 22px 23px}
+  body.styled .showcase .caption h1{font-size:27px}
+  body.styled .showcase .caption p{margin:8px 0 0;font-size:14px}
+  body.styled .caption b{margin-bottom:9px;font-size:11px;padding-top:4px}
+  body.expressive .showcase .cover img{width:90%;margin-top:18px;border-radius:100px 100px 6px 6px}
+  body.expressive .showcase .caption{padding-top:12px}
+  body.editorial .showcase .highlights{padding-inline:0}
+  body.styled .showcase .caption a{display:none}
+  body.styled.corp .showcase .caption a{display:inline-flex;margin-top:12px}
+}
+@media(max-width:359px){body.styled .showcase .caption h1{font-size:23px}}

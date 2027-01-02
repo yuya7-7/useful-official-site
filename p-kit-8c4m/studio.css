@@ -1,3 +1,7 @@
+.proposal-tools .design-row a{color:#a7edff;display:flex;align-items:center;justify-content:center;padding:7px;font:600 13px system-ui}
+.proposal-tools .design-row:empty{display:none}
+.proposal-tools [data-look]{white-space:nowrap;min-height:40px}
+.proposal-tools #saveThree{background:#06704f;color:white}
 .proposal-tools{width:100%;display:grid;gap:9px;min-width:0;margin:0 auto 14px}
 .proposal-tools .design-row{display:flex;flex-wrap:wrap;gap:6px}
 .proposal-tools :is(button,label){flex:1 1 auto;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:8px 7px;cursor:pointer;font:600 13px/1.4 system-ui;margin:0;border:1px solid #41546b;color:#f6faff;background:#1e3045;border-radius:5px}

@@ -227,6 +227,7 @@
   let renderTimer = null;
   const imageCache = {};
   const studio = createProposalStudio({presets:PRESETS, applyPreset, refresh:()=>renderAll(true),
+    localDemos:'../demos/',defaultDm:generateDmText,
     state:getState, cover:drawCoverImage, toast:showToast, filename:sanitizeFilename});
 
   function fnv1aHex(str) {
@@ -285,7 +286,7 @@
   }
 
   function preloadPresetImages() {
-    const srcMap = window.PRESET_HERO_IMAGES || {};
+    const srcMap = {...window.PRESET_HERO_IMAGES,...window.stylePhotos};
     const promises = Object.entries(srcMap).map(([key, dataUri]) => {
       return new Promise((resolve) => {
         const img = new Image();
@@ -583,7 +584,7 @@
     // Hero
     const heroY = headerY + headerH;
     const heroH = 476;
-    const heroImg = studio.assets.photo || imageCache[s.presetKey];
+    const heroImg = studio.assets.photo || imageCache[studio.imageKey()];
     studio.hero(ctx,s,heroImg,sx,heroY,sw,heroH);
     let curY = heroY + heroH + 26;
     const badgeList = s.badges.length ? s.badges : ["スマホ最適化", "かんたん予約", "初回歓迎"];
@@ -797,8 +798,8 @@ ${s.shopName}様向けの仮デザインイメージもすぐお見せできま�
 
     if (mode === "reply_second") {
       return `ご返信ありがとうございます！
-こちらが実際にスマホ・PCで動かせる業種別の制作サンプル一覧です👇
-https://useful-studio57.com/demos/
+▼ 制作サンプル（${studio.name}）
+https://useful-studio57.com/demos/${studio.path()}\n\n全18案：https://useful-studio57.com/demos/
 
 この中から近い雰囲気を選んでいただければ、${s.shopName}様向けに色・写真・文章をカスタマイズして制作・公開まで丸投げで対応できます（${s.plan.shortPhrase}・最低6ヶ月）。
 
@@ -826,7 +827,7 @@ https://useful-studio57.com/demos/
     return `【紹介パートナー 引き継ぎ報告】
 ・紹介者名：${s.partnerName}
 ・見込み店舗/会社名：${s.shopName}
-・業種プリセット：${s.preset.label}
+・業種プリセット：${s.preset.label}（${studio.name}）
 ・相手SNS/連絡先：${s.prospectContact}
 ・提示した料金：初期 ${initialStr}円 ＋ 月額 ${monthlyStr}円（最低6ヶ月）${reviewMemo}
 ・紹介報酬（初期の50%）：${rewardStr}円

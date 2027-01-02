@@ -1,5 +1,5 @@
 // Shared offline proposal controls. Store only the design fields, never payment links.
-function createProposalStudio({presets, applyPreset, refresh, state, cover, toast, filename}) {
+function createProposalStudio({presets, applyPreset, refresh, localDemos, defaultDm, state, cover, toast, filename}) {
   const byId = id => document.getElementById(id);
   const phone = byId('mockupCanvas');
   const panel = document.createElement('div');
@@ -20,6 +20,9 @@ function createProposalStudio({presets, applyPreset, refresh, state, cover, toas
       <button id="saveDesign">編集用に保存</button>
       <label>保存データを開く<input type="file" id="openDesign" accept=".json"></label>
     </div>
+    <div class="design-row"><button id="saveThree">3案を一括生成・比較PNG保存</button>
+      <a id="designLink" target="_blank" rel="noopener">デモを開く ↗</a></div>
+    <div class="design-row" id="separate"></div>
     <button id="pairToggle" aria-expanded="false">PC・スマホを並べて見る</button>
     <div id="pairView" hidden><canvas id="pairCanvas" width="1720" height="1100"></canvas>
     <button id="pairSave">並列画像を保存</button></div>`;
@@ -31,11 +34,73 @@ function createProposalStudio({presets, applyPreset, refresh, state, cover, toas
   const assets={logo:null,photo:null};
   let look='photo', revision=0;
 
-  function choose(value) {
-    look=value;
-    options.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.look===value)));
+  const index=()=>options.findIndex(btn=>btn.dataset.look===look);
+  const catalog=()=>proposalStyles[state().presetKey];
+  function syncOptions(){
+    const model=catalog();
+    options.forEach((btn,i)=>{
+      btn.textContent='ABC'[i]+' '+model.names[i];
+      btn.setAttribute('aria-pressed',String(i===index()));
+    });
+    const path=proposalPath(state().presetKey,index());
+    byId('designLink').href=location.protocol==='file:'?localDemos+path:'https://useful-studio57.com/demos/'+path;
   }
-  options.forEach(btn=>btn.onclick=()=>{choose(btn.dataset.look); refresh()});
+  function choose(value){
+    look=value;
+    syncOptions();
+  }
+  const defaults=i=>i===0?presets[state().presetKey]:catalog().themes[i-1];
+  const autoFields=['primaryColor','accentColor','headline','subcopy'];
+  function setValue(id,v){
+    byId(id).value=v;
+    if(id.endsWith('Color'))byId(id+'Hex').value=v;
+  }
+  function switchTo(i){
+    const old=defaults(index()),next=defaults(i);
+    for(const id of autoFields){
+      if(byId(id).value===old[id])setValue(id,next[id]);
+    }
+    choose(options[i].dataset.look);
+    refresh();
+  }
+  options.forEach((btn,i)=>btn.onclick=()=>{
+    const dm=byId('dmOutput'),before=dm.value;
+    const edited=before!==defaultDm().replace(/\r\n/g,'\n');
+    switchTo(i);
+    if(edited)dm.value=before;
+  });
+  byId('saveThree').onclick=()=>{
+    const original=look,dm=byId('dmOutput').value;
+    const snapshot=autoFields.map(id=>[id,byId(id).value]);
+    const canvas=document.createElement('canvas');
+    canvas.width=phone.width*3;canvas.height=phone.height+100;
+    const ctx=canvas.getContext('2d');
+    ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.font='bold 42px sans-serif';ctx.textAlign='center';
+    const files=byId('separate');
+    files.replaceChildren();
+    try{
+      options.forEach((btn,i)=>{
+        choose(original);
+        snapshot.forEach(([id,v])=>setValue(id,v));
+        switchTo(i);
+        ctx.fillStyle=state().primaryColor;
+        ctx.fillText(btn.textContent,(i+.5)*phone.width,67);
+        ctx.drawImage(phone,i*phone.width,100);
+        const a=document.createElement('a');
+        a.download=filename(state().shopName)+'_'+state().presetKey+'_'+'ABC'[i]+'.png';
+        a.href=phone.toDataURL();
+        a.textContent='ABC'[i]+'案を保存';
+        files.append(a);
+      });
+    }finally{
+      snapshot.forEach(([id,v])=>setValue(id,v));
+      choose(original);
+      refresh();
+      byId('dmOutput').value=dm;
+    }
+    canvas.toBlob(blob=>save(blob,'_3案比較.png'));
+  };
   function save(blob,name){
     const a=document.createElement('a');
     a.href=URL.createObjectURL(blob);
@@ -114,22 +179,18 @@ function createProposalStudio({presets, applyPreset, refresh, state, cover, toas
     refresh();
     toast('デザインを復元しました');
   });
-  // Match the two layers of each demo's sample-logo.svg without loading files offline.
-  const marks={
-    seitai:[new Path2D('M4 23Q28 25 32 48Q43 31 60 32Q56 53 32 59Q6 53 4 23'),new Path2D('M23 13a9 9 0 1 0 18 0a9 9 0 1 0-18 0M35 37Q38 15 60 13Q57 27 35 37')],
-    salon:[new Path2D('M32 3Q12 26 32 46Q52 26 32 3M3 35Q25 33 31 58Q9 57 3 35M61 35Q39 33 33 58Q55 57 61 35'),new Path2D('M8 15Q21 19 24 39Q8 30 8 15M56 15Q43 19 40 39Q56 30 56 15')],
-    cafe:[new Path2D('M5 25H46V28H51C68 28 64 49 45 48L39 53H14Q5 46 5 25M46 34V42Q60 39 52 34ZM6 56H51L46 61H11Z'),new Path2D('M19 22C6 13 24 10 22 2C34 12 16 14 19 22M32 22C20 15 37 10 34 4C46 13 30 16 32 22')],
-    gym:[new Path2D('M2 53L26 10H42L18 53ZM24 53L48 10H62L38 53Z'),new Path2D('M44 53L56 31L63 53Z')],
-    home:[new Path2D('M2 29L32 4L62 29L56 36L32 16L8 36ZM12 36L21 29V51H43V29L52 36V60H12Z'),new Path2D('M26 30H38V44H26Z')],
-    corp:[new Path2D('M4 18L30 4V18L17 25V41L30 48V62L4 48ZM34 62V48L47 41V25L60 18V48Z'),new Path2D('M34 4L57 16L44 23L34 18ZM22 28L34 21V35L22 42Z')],
-  };
   function logo(ctx,x,y,side){
     if(!assets.logo){
       const {presetKey,primaryColor,accentColor}=state();
-      const [base,accent]=marks[presetKey];
+      const [base,accent]=proposalMark(presetKey,index()).map(path=>new Path2D(path));
       ctx.save();
       ctx.translate(x,y);
       ctx.scale(side/64,side/64);
+      if(index()===2){
+        ctx.fillStyle=defaults(2).wash;
+        ctx.beginPath();ctx.arc(32,32,32,0,2*Math.PI);ctx.fill();
+        ctx.translate(7,7);ctx.scale(.78,.78);
+      }
       ctx.fillStyle=primaryColor;
       ctx.fill(base,'evenodd');
       ctx.fillStyle=accentColor;
@@ -144,9 +205,48 @@ function createProposalStudio({presets, applyPreset, refresh, state, cover, toas
     ctx.save();
     ctx.translate(x,y);
     ctx.beginPath();ctx.rect(0,0,w,h);ctx.clip();
-    const classic=look==='classic',bold=look==='bold';
-    const serif=classic||(!bold&&['seitai','salon','cafe'].includes(s.presetKey));
-    ctx.fillStyle=bold?s.primaryColor:'#162636';
+    if(look!=='photo'){
+      const t=defaults(index()),center=look==='bold';
+      const dark=(center?['gym','home']:['corp','cafe']).includes(s.presetKey);
+      const ink=dark?'#fff':s.primaryColor;
+      ctx.fillStyle=dark?s.primaryColor:t.wash;
+      ctx.fillRect(0,0,w,h);
+      const photoW=desktop?w*.46:center?w-64:w;
+      const photoH=desktop?h:226;
+      const px=desktop?(center?0:w-photoW):(w-photoW)/2;
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(px,0,photoW,photoH,center?[0,0,58,58]:0);
+      ctx.clip();
+      if(img)cover(ctx,img,px,0,photoW,photoH);
+      ctx.restore();
+      const left=desktop?(center?864:54):center?w/2:36;
+      const max=desktop?(center?536:590):w-74;
+      ctx.textAlign=center?'center':'left';
+      ctx.textBaseline='middle';
+      ctx.fillStyle=ink;
+      ctx.font='bold 22px sans-serif';
+      ctx.fillText([t.label,s.areaText].filter(Boolean).join('  /  '),left,desktop?78:256,max);
+      const lines=s.headline.split(/\n/).filter(Boolean);
+      if(lines.length===1&&lines[0].length>13){
+        const i=Math.ceil(lines[0].length/2);
+        lines.push(lines[0].slice(i));lines[0]=lines[0].slice(0,i);
+      }
+      const serif=!center&&['seitai','home'].includes(s.presetKey);
+      ctx.font=(serif?'600 50px "Yu Mincho",serif':'900 50px sans-serif');
+      const rows=[lines[0],lines.slice(1).join('')].filter(Boolean);
+      rows.forEach((line,i)=>ctx.fillText(line,left,(desktop?182:316)+i*60,max));
+      ctx.font='500 25px sans-serif';ctx.fillText(s.subcopy,left,desktop?321:439,max);
+      if(desktop){
+        ctx.beginPath();ctx.roundRect(center?left-190:left,390,380,68,center?34:0);ctx.fill();
+        ctx.fillStyle=dark?s.primaryColor:'white';ctx.textAlign='center';
+        ctx.font='bold 24px sans-serif';ctx.fillText(s.ctaPrimary,center?left:left+190,424,350);
+      }
+      ctx.restore();
+      return;
+    }
+    const serif=['seitai','salon','cafe'].includes(s.presetKey);
+    ctx.fillStyle='#162636';
     ctx.fillRect(0,0,w,h);
     if(img)cover(ctx,img,0,0,w,h);
     const grad=ctx.createLinearGradient(0,desktop?0:h,desktop?w:0,0);
@@ -154,13 +254,8 @@ function createProposalStudio({presets, applyPreset, refresh, state, cover, toas
     grad.addColorStop(.45,'#08142299');
     grad.addColorStop(1,'#00000009');
     ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);
-    if(bold){
-      ctx.fillStyle=s.primaryColor;ctx.globalAlpha=.9;
-      ctx.fillRect(0,h*.43,w,h*.57);ctx.globalAlpha=1;
-      ctx.fillStyle=s.accentColor;ctx.fillRect(0,h*.43,w,8);
-    }
-    ctx.textAlign=classic?'center':'left';
-    const left=classic?w/2:38;
+    ctx.textAlign='left';
+    const left=38;
     ctx.textBaseline='middle';
     ctx.fillStyle='#fff';
     ctx.shadowColor='#000a';ctx.shadowBlur=6;
@@ -170,25 +265,26 @@ function createProposalStudio({presets, applyPreset, refresh, state, cover, toas
       lines.push(lines[0].slice(half));lines[0]=lines[0].slice(0,half);
     }
     const last=h-(desktop?168:106);
-    ctx.font=(bold?'900 ':'700 ')+(desktop?61:52)+'px '+(serif?'"Yu Mincho",serif':'sans-serif');
+    ctx.font='700 '+(desktop?61:52)+'px '+(serif?'"Yu Mincho",serif':'sans-serif');
     const rows=[lines[0],lines.slice(1).join('')].filter(Boolean);
     rows.forEach((line,i)=>ctx.fillText(line,left,last-(rows.length-1-i)*69,w-76));
     ctx.font='500 26px sans-serif';ctx.fillText(s.subcopy,left,last+62,w-76);
     if(s.areaText){
       ctx.font='600 22px sans-serif';
       const width=Math.min(w-56,ctx.measureText(s.areaText).width+36);
-      ctx.fillStyle='#102330bb';ctx.fillRect(classic?(w-width)/2:22,22,width,49);
+      ctx.fillStyle='#102330bb';ctx.fillRect(22,22,width,49);
       ctx.fillStyle='#fff';ctx.fillText(s.areaText,left,47,width-32);
     }
     if(desktop){
       ctx.shadowBlur=0;ctx.fillStyle=s.primaryColor;
-      ctx.fillRect(classic?w/2-190:left,h-73,380,58);
+      ctx.fillRect(left,h-73,380,58);
       ctx.textAlign='center';ctx.fillStyle='white';
-      ctx.font='700 24px sans-serif';ctx.fillText(s.ctaPrimary,classic?w/2:left+190,h-44,350);
+      ctx.font='700 24px sans-serif';ctx.fillText(s.ctaPrimary,left+190,h-44,350);
     }
     ctx.restore();
   }
   function update(s,img){
+    syncOptions();
     if(byId('pairView').hidden)return;
     const c=pair.getContext('2d');
     c.fillStyle=s.preset.bgOuterBottom;c.fillRect(0,0,pair.width,pair.height);
@@ -210,6 +306,11 @@ function createProposalStudio({presets, applyPreset, refresh, state, cover, toas
     refresh();
   };
   byId('pairSave').onclick=()=>{refresh();pair.toBlob(blob=>save(blob,'_PC_SP.png'))};
-  return {hero,logo,assets,update,get look(){return look},
-    reset(){revision++;assets.logo=null;assets.photo=null;choose('photo')}};
+  panel.closest('body').addEventListener('input',()=>byId('separate').replaceChildren());
+  return {hero,logo,assets,update,
+    imageKey:()=>index()?defaults(index()).image:state().presetKey,
+    path:()=>proposalPath(state().presetKey,index()),
+    get name(){return catalog().names[index()]},
+    get look(){return look},
+    reset(){byId('separate').replaceChildren();revision++;assets.logo=null;assets.photo=null;choose('photo')}};
 }
